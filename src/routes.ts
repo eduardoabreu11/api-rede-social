@@ -154,4 +154,42 @@ routes.get("/rooms/:slug", async (request, response) => {
   return response.json(room);
 });
 
+
+
+// =========================
+// ROTA TEMPORÁRIA PARA CRIAR SALAS
+// REMOVER DEPOIS DE USAR
+// =========================
+
+routes.post("/seed-rooms", async (request, response) => {
+  const rooms = await prisma.room.createMany({
+    data: [
+      {
+        name: "Engenharia de Software",
+        slug: "engenharia-software",
+        description:
+          "Dúvidas, projetos, programação e assuntos do curso.",
+      },
+      {
+        name: "Avisos Gerais",
+        slug: "avisos-gerais",
+        description:
+          "Comunicados importantes para todos os alunos.",
+      },
+      {
+        name: "Materiais de Estudo",
+        slug: "materiais-de-estudo",
+        description:
+          "Resumos, PDFs, links úteis e conteúdos compartilhados.",
+      },
+    ],
+    skipDuplicates: true,
+  });
+
+  return response.json({
+    message: "Salas criadas com sucesso.",
+    rooms,
+  });
+});
+
 export { routes };
