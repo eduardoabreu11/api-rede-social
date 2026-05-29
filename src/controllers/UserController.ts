@@ -52,9 +52,7 @@ export class UserController {
     try {
       const userService = new UserService();
 
-      const user = await userService.profile(
-        request.id_usuario
-      );
+      const user = await userService.profile(request.id_usuario);
 
       return response.json(user);
     } catch (error) {
@@ -67,36 +65,49 @@ export class UserController {
     }
   }
 
-  async updateProfile(userId: string, name: string, email: string) {
-  return prisma.user.update({
-    where: { id: userId },
-    data: {
-      name,
-      email,
-    },
-    select: {
-      id: true,
-      name: true,
-      email: true,
-      avatarUrl: true,
-      createdAt: true,
-    },
-  });
-}
+  async updateProfile(request: Request, response: Response) {
+    try {
+      const { name, email } = request.body;
 
-async updatePassword(userId: string, password: string) {
-  return prisma.user.update({
-    where: { id: userId },
-    data: {
-      password,
-    },
-    select: {
-      id: true,
-      name: true,
-      email: true,
-      avatarUrl: true,
-      createdAt: true,
-    },
-  });
-}
+      const userService = new UserService();
+
+      const result = await userService.updateProfile(
+        request.id_usuario,
+        name,
+        email
+      );
+
+      return response.json(result);
+    } catch (error) {
+      return response.status(400).json({
+        error:
+          error instanceof Error
+            ? error.message
+            : "Erro ao atualizar perfil",
+      });
+    }
+  }
+
+  async updatePassword(request: Request, response: Response) {
+    try {
+      const { currentPassword, newPassword } = request.body;
+
+      const userService = new UserService();
+
+      const result = await userService.updatePassword(
+        request.id_usuario,
+        currentPassword,
+        newPassword
+      );
+
+      return response.json(result);
+    } catch (error) {
+      return response.status(400).json({
+        error:
+          error instanceof Error
+            ? error.message
+            : "Erro ao atualizar senha",
+      });
+    }
+  }
 }

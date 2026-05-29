@@ -5,6 +5,9 @@
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
 
+    "rootDir": "./src",
+    "outDir": "./dist",
+
     "strict": true,
 
     "esModuleInterop": true,
@@ -16,5 +19,14 @@
       "./node_modules/@types",
       "./src/@types"
     ]
-  }
+  },
+
+  "include": [
+    "src/**/*.ts"
+  ],
+
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
 }

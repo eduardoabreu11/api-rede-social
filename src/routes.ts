@@ -44,6 +44,24 @@ routes.get(
   userController.profile.bind(userController)
 );
 
+routes.get(
+  "/profile",
+  token.validateJwt,
+  userController.profile.bind(userController)
+);
+
+routes.put(
+  "/profile",
+  token.validateJwt,
+  userController.updateProfile.bind(userController)
+);
+
+routes.put(
+  "/profile/password",
+  token.validateJwt,
+  userController.updatePassword.bind(userController)
+);
+
 // =========================
 // ROTAS DE POSTS
 // =========================

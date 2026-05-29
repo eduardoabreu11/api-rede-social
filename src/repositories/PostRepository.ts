@@ -142,6 +142,40 @@ async findByRoomSlug(
   };
 }
 
+
+async updateProfile(userId: string, name: string, email: string) {
+  return prisma.user.update({
+    where: { id: userId },
+    data: {
+      name,
+      email,
+    },
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      avatarUrl: true,
+      createdAt: true,
+    },
+  });
+}
+
+async updatePassword(userId: string, password: string) {
+  return prisma.user.update({
+    where: { id: userId },
+    data: {
+      password,
+    },
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      avatarUrl: true,
+      createdAt: true,
+    },
+  });
+}
+
   // =========================
   // EDITAR POST
   // =========================
